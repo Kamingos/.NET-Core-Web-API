@@ -10,8 +10,8 @@ namespace Notes.Persistance.EntityTypeConfigurations
     {
         public void Configure(EntityTypeBuilder<Note> builder)
         {
-            builder.HasKey(note => note.Id);
-            builder.HasIndex(note => note.Id).IsUnique(); // инлексация по ключу лишняя. как я понял, это для наглядности, других параметров для примера и нету особо
+            builder.HasKey(note => note.NoteId);
+            builder.HasIndex(note => note.NoteId).IsUnique(); // инлексация по ключу лишняя. как я понял, это для наглядности, других параметров для примера и нету особо
             builder.Property(note => note.Title).HasMaxLength(128);
         }
     }
