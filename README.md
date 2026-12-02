@@ -11,7 +11,7 @@
 - Swagger;
 - IdentityServer4;
 - C#;
-- SQLite;
+- SQLite — Решил заменить на PostgreSQL;
 - Fluent Validation;
 - XUnit;
 - NSwag Studio;
