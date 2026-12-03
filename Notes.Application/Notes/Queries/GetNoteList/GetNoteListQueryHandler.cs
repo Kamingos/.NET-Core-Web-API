@@ -17,7 +17,9 @@ namespace Notes.Application.Notes.Queries.GetNoteList
         {
             var notesList = _dbContext.Notes.Where(note => note.UserId == request.UserId);
 
-            var convertedResult = await notesList.Select(note => note.GetNoteLookupDto()).ToListAsync();
+            var convertedResult = await notesList
+                .Select(note => new NoteLookupDto(note.NoteId, note.Title))
+                .ToListAsync(cancellationToken);
 
             return new NoteListVm { Notes = convertedResult };
         }

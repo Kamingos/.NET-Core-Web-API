@@ -21,7 +21,7 @@ namespace Notes.Application.Notes.Commands.CreateNotes
                 UserId = request.UserId,
                 Title = request.Title,
                 Description = request.Description,
-                CreationTime = DateTime.Now,
+                CreationTime = DateTime.UtcNow,
                 EditTime = null
             };
 

@@ -18,7 +18,7 @@ namespace Notes.Persistance
 
             services.AddDbContext<NotesDbContext>(options =>
             {
-                options.UseNpgsql();
+                options.UseNpgsql(connectionString);
             });
 
             services.AddScoped<INotesDbContext>(provider =>
@@ -26,5 +26,22 @@ namespace Notes.Persistance
 
             return services;
         }
+
+        /// <summary>
+        /// Здесь берётся из scope сервис NotesDbContext и с его помощью инициализаруется БД
+        /// </summary>
+        /// <param name="serviceProvider"></param>
+        /// <returns></returns>
+        public static IServiceProvider InitializeDatabase(this IServiceProvider serviceProvider)
+        {
+            using var scope = serviceProvider.CreateScope();
+
+            var context = scope.ServiceProvider.GetRequiredService<NotesDbContext>();
+
+            DbInitializer.Initialize(context);
+
+            return serviceProvider;
+        }
+
     }
 }

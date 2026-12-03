@@ -21,7 +21,7 @@ namespace Notes.Application.Notes.Commands.UpdateNote
 
             note.Title = request.Title;
             note.Description = request.Description;
-            note.EditTime = DateTime.Now;
+            note.EditTime = DateTime.UtcNow;
 
             await _dbContext.SaveChangesAsync(cancellationToken);
         }
